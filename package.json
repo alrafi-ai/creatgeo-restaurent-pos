@@ -1,0 +1,46 @@
+{
+  "name": "creatgeo-restaurent",
+  "productName": "CreatGeo Restaurent",
+  "version": "1.0.0",
+  "description": "Offline restaurant POS with coupon cards",
+  "author": "CreatGeo Restaurent",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/store.test.js",
+    "test:ui": "node tests/ui.js",
+    "build": "electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "com.creatgeo.restaurent.pos",
+    "productName": "CreatGeo Restaurent",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "CreatGeo-Restaurent-Setup-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.66.1"
+  }
+}
